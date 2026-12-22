@@ -113,11 +113,11 @@ ROLLBACK;
 SELECT COUNT(*) FROM orders;
 ```
 
-| Transaction checkpoint         | Count |
-|--------------------------------|-------|
-| Store 16, week 8 before DELETE |    33 |
-| All orders after DELETE        |  4914 |
-| All orders after ROLLBACK      |  4947 |
+Transaction checkpoint          | Count
+--------------------------------|------
+Store 16, week 8 before DELETE  | 33
+All orders after DELETE         | 4914
+All orders after ROLLBACK       | 4947
 
 The DELETE is rolled back, so the original total is restored. These are expected dataset-derived counts. **The live results are 33, 4914 and 4947.**
 
@@ -432,9 +432,9 @@ Whitefield-Marathahalli       | Morning   | 115         | 39178
 Koramangala-HSR               | Afternoon | 86          | 28377
 
 ### C9b — Total late orders
- | total_late_orders |
- |-------------------|
- |     1155          |
+total_late_orders
+-----------------
+1155
 
 ### C10a — Distinct counts and selectivity
 
@@ -453,11 +453,10 @@ Among the candidate standalone columns (`store_id`, `category_id`, `order_hour` 
 CREATE INDEX idx_orders_store_hour ON orders(store_id, order_hour);
 SHOW INDEX FROM orders WHERE Key_name='idx_orders_store_hour';
 ```
-
-| Key_name              | Seq_in_index | Column_name |
-|-----------------------|--------------|-------------|
-| idx_orders_store_hour |        1     | store_id    |
-| idx_orders_store_hour |        2     | order_hour  |
+Key_name                | Seq_in_index | Column_name
+------------------------|--------------|------------
+idx_orders_store_hour   | 1            | store_id
+idx_orders_store_hour   | 2            | order_hour
 
 ### C10c — Index use
 - `WHERE store_id = 5`: **Yes.** `store_id` is the leftmost column, so the composite index can be used for this filter.
@@ -500,10 +499,10 @@ SHOW INDEX FROM orders WHERE Key_name='idx_orders_store_hour';
 **Hypothesis:** Fresh Produce orders are slow in every cluster, not in one place only.
 - **Test:** `-- D1-H2`, excluding Koramangala-HSR Afternoon.
 - **Numbers:**
-| category_group       | orders | compliance_pct |
-|----------------------|--------|----------------|
-| All other categories | 3646   | 77.4           |
-| Fresh Produce        | 1087   | 77.4           |
+category_group          | orders | compliance_pct
+------------------------|--------|---------------
+All other categories    | 3646   | 77.4
+Fresh Produce           | 1087   | 77.4
 
 - **Verdict:** Rejected (Fresh Produce is 0.0 percentage points lower than other categories outside the Koramangala-HSR Afternoon cell).
 - **Interpretation:** This comparison tests whether Fresh Produce is broadly slower after removing the strongest category-driven cell.
