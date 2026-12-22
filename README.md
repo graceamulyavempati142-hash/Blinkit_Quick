@@ -499,10 +499,10 @@ idx_orders_store_hour   | 2            | order_hour
 **Hypothesis:** Fresh Produce orders are slow in every cluster, not in one place only.
 - **Test:** `-- D1-H2`, excluding Koramangala-HSR Afternoon.
 - **Numbers:**
-category_group          | orders | compliance_pct
-------------------------|--------|---------------
-All other categories    | 3646   | 77.4
-Fresh Produce           | 1087   | 77.4
+| category_group       | orders | compliance_pct |
+|----------------------|--------|----------------|
+| All other categories | 3646   | 77.4           |
+| Fresh Produce        | 1087   | 77.4           |
 
 - **Verdict:** Rejected (Fresh Produce is 0.0 percentage points lower than other categories outside the Koramangala-HSR Afternoon cell).
 - **Interpretation:** This comparison tests whether Fresh Produce is broadly slower after removing the strongest category-driven cell.
