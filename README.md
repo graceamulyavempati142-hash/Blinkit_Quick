@@ -499,6 +499,7 @@ idx_orders_store_hour   | 2            | order_hour
 **Hypothesis:** Fresh Produce orders are slow in every cluster, not in one place only.
 - **Test:** `-- D1-H2`, excluding Koramangala-HSR Afternoon.
 - **Numbers:**
+  
 | category_group       | orders | compliance_pct |
 |----------------------|--------|----------------|
 | All other categories | 3646   | 77.4           |
