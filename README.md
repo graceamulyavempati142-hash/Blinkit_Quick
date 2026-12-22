@@ -318,15 +318,15 @@ fall disappearing after removal: 4.0 pp
 
 ### Part B–Part C reconciliation
 Cell                                  | Orders (Python) | Orders (SQL) | Compliance % (Python) | Compliance % (SQL) | Late Orders (Python) | Late Orders (SQL) | Match
-|----------------------|-------------------|------
+--------------------------------------|-----------------|--------------|-----------------------|--------------------
+Andheri-Bandra West — Evening         | 294             | 294          | 9.2                   | 9.2
+Whitefield-Marathahalli — Morning     | 151             | 151          | 23.8                  | 23.8
+Koramangala-HSR — Afternoon           | 214             | 214          | 59.8                  | 59.8                        |----------------------|-------------------|------
 | 267                  | 267               | yes
 | 115                  | 115               | yes
 | 86                   | 86                | yes
 
---------------------------------------|-----------------|--------------|-----------------------|--------------------
-Andheri-Bandra West — Evening         | 294             | 294          | 9.2                   | 9.2
-Whitefield-Marathahalli — Morning     | 151             | 151          | 23.8                  | 23.8
-Koramangala-HSR — Afternoon           | 214             | 214          | 59.8                  | 59.8 
+
 
 ## Part C
 ### C1 — By city
