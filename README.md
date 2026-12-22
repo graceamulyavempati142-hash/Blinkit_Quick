@@ -466,18 +466,11 @@ SHOW INDEX FROM orders WHERE Key_name='idx_orders_store_hour';
 
 ## D1 — Diagnosis
 ### Pattern table
-
-rank | cluster                       | city      | day part  | orders | compliance_pct
------|-------------------------------|-----------|-----------|--------|---------------
-1    | Andheri-Bandra West           | Mumbai    | Evening   | 294    | 9.2
-2    | Whitefield-Marathahalli       | Bengaluru | Morning   | 151    | 23.8
-3    | Koramangala-HSR               | Bengaluru | Afternoon | 214    | 59.8
-
-rank | late_orders | share_of_all_late_orders_pct | slow_stage | category_driven
------|-------------|------------------------------|------------|----------------
-1    | 267         | 23.1                         | picking    | no
-2    | 115         | 10.0                         | riding     | no
-3    | 86          | 7.4                          | picking    | yes
+| rank | cluster                 | city      | day_part  | orders | compliance_pct | late_orders | share_of_all_late_orders_pct | slow_stage | category_driven |
+|------|-------------------------|-----------|-----------|--------|----------------|-------------|------------------------------|------------|-----------------|
+| 1    | Andheri-Bandra West     | Mumbai    | Evening   | 294    | 9.2            | 267         | 23.1                         | picking    | no              |
+| 2    | Whitefield-Marathahalli | Bengaluru | Morning   | 151    | 23.8           | 115         | 10.0                         | riding     | no              |
+| 3    | Koramangala-HSR         | Bengaluru | Afternoon | 214    | 59.8           | 86          | 7.4                          | picking    | yes             |
 
 ### H1 — One stage only
 
@@ -544,6 +537,7 @@ Dashboard title: **Regional Ops Review**. The specification below describes exac
 - **Fields:** `city` — Dimension; `order_week` — Dimension; `compliance_pct` — Measure; `orders` — Measure (supporting context/tooltip).
 - **Horizontal axis:** `order_week`. **Vertical axis:** `compliance_pct`. **Colour:** `city` (one line per city).
 - **Data source:** C8.
+  
 city      | order_week | orders | compliance_pct
 ----------|------------|--------|---------------
 Bengaluru | 1          | 273    | 85.0
@@ -597,6 +591,7 @@ order_hour | orders | compliance_pct
 - **Fields:** `cluster_name` — Dimension; `day_part` — Dimension; `compliance_pct` — Measure; `orders` — Measure (cell label).
 - **Rows:** `cluster_name`. **Columns:** `day_part`. **Colour:** `compliance_pct`; each cell label shows order count. Cells with fewer than 100 orders are marked `*` as non-qualifying.
 - **Data source:** Part B task 5.
+  
 cluster_name                   | day_part   | orders | compliance_pct | below_100_orders
 -------------------------------|------------|--------|----------------|-----------------
 Andheri-Bandra West            | Morning    | 166    | 78.9           | No
