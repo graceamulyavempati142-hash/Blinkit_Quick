@@ -125,6 +125,7 @@ The DELETE is rolled back, so the original total is restored. These are expected
 
 The following is the complete output of `python3 analysis.py`.
 text
+
 PART B TASK 1 - DAY PART BOUNDARIES
 hour 6: Morning
 hour 10: Morning
