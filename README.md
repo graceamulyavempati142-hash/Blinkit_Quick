@@ -555,6 +555,7 @@ Mumbai    | 5          | 288    | 74.7
 Mumbai    | 6          | 297    | 74.7
 Mumbai    | 7          | 317    | 62.8
 Mumbai    | 8          | 322    | 70.5
+
 **Conclusion:** Compare the two city lines across the eight weeks to identify whether the decline is broad-based or concentrated in one city.
 
 ### Sheet 2 — Compliance by hour
@@ -583,6 +584,7 @@ order_hour | orders | compliance_pct
 21         | 306    | 75.8
 22         | 170    | 82.9
 23         | 91     | 71.4
+
 **Conclusion:** Hours with the lowest compliance should receive closer staffing and rider-capacity review.
 
 ### Sheet 3 — Cluster by day-part heat map
@@ -625,6 +627,7 @@ Whitefield-Marathahalli        | Morning    | 151    | 23.8           | No
 Whitefield-Marathahalli        | Afternoon  | 174    | 79.3           | No
 Whitefield-Marathahalli        | Evening    | 247    | 81.0           | No
 Whitefield-Marathahalli        | Late night | 74     | 81.1           | Yes
+
 **Conclusion:** The heat map exposes location/time combinations with weak compliance while distinguishing low-volume cells that do not meet the 100-order qualification rule.
 
 ### Sheet 4 — Where the late orders come from
@@ -632,12 +635,14 @@ Whitefield-Marathahalli        | Late night | 74     | 81.1           | Yes
 - **Fields:** `cell_group` — Dimension (three bottleneck cells or All other cells); `late_orders` — Measure; `share_of_all_late_orders_pct` — Measure.
 - **Segments:** Each of the three bottleneck patterns and `All other cells`. **Segment size:** late-order count. **Labels:** share of all late orders (%).
 - **Data source:** C9 and C9b, with all other cells calculated as total late orders minus the three bottleneck late-order counts.
-cell_group                         | late_orders | share_of_all_late_orders_pct
------------------------------------|-------------|-----------------------------
-Andheri-Bandra West — Evening      | 267         | 23.1
-Whitefield-Marathahalli — Morning  | 115         | 10.0
-Koramangala-HSR — Afternoon        | 86          | 7.4
-All other cells                    | 687         | 59.5
+  
+cell_group                          | late_orders | share_of_all_late_orders_pct
+------------------------------------|-------------|-----------------------------
+Andheri-Bandra West — Evening       | 267         | 23.1
+Whitefield-Marathahalli — Morning   | 115         | 10.0
+Koramangala-HSR — Afternoon         | 86          | 7.4
+All other cells                     | 687         | 59.5
+
 **Conclusion:** The pie chart shows how much of the network late-order burden is concentrated in the three targeted bottlenecks versus the rest of the network.
 
 ## D3 — Prioritised fixes
